@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://b3k846f2htp6d"]
+
+[ext_resource type="Script" uid="uid://bmvirtoevponv" path="res://Assets/Scripts/Player.cs" id="1_otfaf"]
+[ext_resource type="PackedScene" uid="uid://b72lmwa52xnsn" path="res://Assets/Visuals/Character/scene.gltf" id="2_edcop"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_6aqw4"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_otfaf"]
+albedo_color = Color(0.31764707, 1, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_otfaf"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_otfaf"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_otfaf"]
+
+[node name="Player" type="CharacterBody3D" unique_id=1936257866]
+script = ExtResource("1_otfaf")
+
+[node name="Sketchfab_Scene" parent="." unique_id=1837810028 instance=ExtResource("2_edcop")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1920993509]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_6aqw4")
+
+[node name="Visuals" type="Node3D" parent="." unique_id=371859737]
+visible = false
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Visuals" unique_id=729795278]
+transform = Transform3D(0.48314205, 0, 0, 0, 1.0015754, 0, 0, 0, 0.39101896, 0, 1.0758698, 0.4280866)
+material_override = SubResource("StandardMaterial3D_otfaf")
+mesh = SubResource("BoxMesh_otfaf")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Visuals" unique_id=1098727806]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_otfaf")
+
+[node name="CameraTarget" type="Node3D" parent="." unique_id=1549968044]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="YawPivot" type="Node3D" parent="CameraTarget" unique_id=675987579]
+
+[node name="PitchPivot" type="Node3D" parent="CameraTarget/YawPivot" unique_id=1710251403]
+
+[node name="EffectsPivot" type="Node3D" parent="CameraTarget/YawPivot/PitchPivot" unique_id=384765242]
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraTarget/YawPivot/PitchPivot/EffectsPivot" unique_id=867134433]
+transform = Transform3D(1, 0, 0, 0, 0.9659259, 0.25881904, 0, -0.25881904, 0.9659259, 0, 1, 1)
+shape = SubResource("SphereShape3D_otfaf")
+spring_length = 3.0
+
+[node name="Camera3D" type="Camera3D" parent="CameraTarget/YawPivot/PitchPivot/EffectsPivot/SpringArm3D" unique_id=300876092]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+
+[node name="CameraBase" type="Node3D" parent="CameraTarget" unique_id=1233953634]

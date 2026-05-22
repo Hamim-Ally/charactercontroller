@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://dlxc281rre3lu"]
+
+[ext_resource type="PackedScene" uid="uid://b3k846f2htp6d" path="res://Assets/Scene/Player.tscn" id="1_aqohs"]
+[ext_resource type="Texture2D" uid="uid://dmixjtuyexpkb" path="res://addons/kenney_prototype_textures/dark/texture_02.png" id="1_ijpnw"]
+[ext_resource type="Texture2D" uid="uid://bxygsuu6iipf0" path="res://addons/kenney_prototype_textures/orange/texture_02.png" id="3_eevkj"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eevkj"]
+albedo_texture = ExtResource("1_ijpnw")
+uv1_scale = Vector3(20, 20, 20)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_ayvfj"]
+
+[sub_resource type="Gradient" id="Gradient_ijpnw"]
+colors = PackedColorArray(0.21, 0.21, 0.21, 1, 0.87, 0.87, 0.87, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_eevkj"]
+gradient = SubResource("Gradient_ijpnw")
+fill_from = Vector2(0, 1)
+fill_to = Vector2(0, 0)
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_ruitx"]
+panorama = SubResource("GradientTexture2D_eevkj")
+
+[sub_resource type="Sky" id="Sky_eevkj"]
+sky_material = SubResource("PanoramaSkyMaterial_ruitx")
+
+[sub_resource type="Environment" id="Environment_ruitx"]
+background_mode = 2
+sky = SubResource("Sky_eevkj")
+sky_custom_fov = 15.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ruitx"]
+albedo_texture = ExtResource("3_eevkj")
+uv1_scale = Vector3(5, 5, 5)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_ijpnw"]
+
+[node name="Node3D" type="Node3D" unique_id=1793909572]
+
+[node name="Player" parent="." unique_id=1936257866 instance=ExtResource("1_aqohs")]
+
+[node name="Environment" type="Node3D" parent="." unique_id=60058771]
+
+[node name="Ground" type="CSGMesh3D" parent="Environment" unique_id=824607732]
+transform = Transform3D(40, 0, 0, 0, 0.1, 0, 0, 0, 40, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_eevkj")
+use_collision = true
+mesh = SubResource("BoxMesh_ayvfj")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment" unique_id=327823614]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=1192237692]
+environment = SubResource("Environment_ruitx")
+
+[node name="CSGMesh3D2" type="CSGMesh3D" parent="Environment" unique_id=1014552487]
+transform = Transform3D(1.9000001, 0, 0, 0, 1.9000001, 0, 0, 0, 1.9000001, 5.6075974, -0.11067319, -0.9562912)
+material_override = SubResource("StandardMaterial3D_ruitx")
+use_collision = true
+mesh = SubResource("BoxMesh_ijpnw")
+
+[node name="CSGMesh3D2" type="CSGMesh3D" parent="." unique_id=397988637]
+transform = Transform3D(1.9000001, 0, 0, 0, 1.9000001, 0, 0, 0, 1.9000001, 3.717868, 0.17181015, 4.6824684)
+material_override = SubResource("StandardMaterial3D_ruitx")
+use_collision = true
+mesh = SubResource("BoxMesh_ijpnw")
